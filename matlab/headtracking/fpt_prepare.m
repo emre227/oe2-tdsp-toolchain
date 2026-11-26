@@ -59,3 +59,36 @@ p = dsp.ColoredNoise(1, n-n1, 1);  pn = p();  pn = pn / max(abs(pn));
 ts.Data = int16(0.9 * 32767 * [wn; pn]);
 ds = ds.setElement(1, ts);
 end
+%%
+w = [0.01 0.1 1 5 20 50];
+d = [0.8 -0.5 0.33]/norm([0.8 -0.5 0.33]);
+for k = 1:numel(w)
+    g  = w(k)*d;
+    dq = double(fcn_fixpt(g(1), g(2), g(3), 0.02));
+    fprintf('|w|=%5.2f  dq(1)=%.5f  ref=%.5f  |dq|=%.5f\n', ...
+            w(k), dq(1), cos(w(k)*0.02/2), norm(dq));
+end
+
+fm = fimath('RoundingMethod','Nearest','OverflowAction','Saturate', ...
+            'ProductMode','FullPrecision','SumMode','FullPrecision');
+w = logspace(-3, log10(60), 300);  err = zeros(size(w));
+for k = 1:numel(w)
+    g = fi(w(k)/sqrt(3), 1, 32, 25, fm);
+    u = g^2 + g^2 + g^2;
+    err(k) = double(cordicsqrt(u))/sqrt(double(u)) - 1;
+end
+semilogx(w, err), grid on
+
+%%
+clear dq_mex
+fiaccel fcn_fixpt -args {0,0,0,0} -o dq_mex
+
+rng(1); N = 2000; e = zeros(N,2); dt = 0.02;
+for k = 1:N
+    g   = (rand(1,3)*2-1) * 25 * 10^(-2*rand);
+    th  = norm(g)*dt;
+    ref = [cos(th/2), g/norm(g)*sin(th/2)];
+    e(k,1) = max(abs(double(fcn_fixpt(g(1),g(2),g(3),dt))' - ref));
+    e(k,2) = max(abs(double(dq_mex(g(1),g(2),g(3),dt))'   - ref));
+end
+max(e)      % [interpretiert  kompiliert]
