@@ -16,13 +16,23 @@ Simulink.fileGenControl('set', ...
 fs = 48000; %tdsp isr hz 
 fs_cipic = 44100; %hrir sample rate from cipic database hz
 
-hrtf = load(fullfile(repoRoot,"matlab", "HRIRS", "hrir_cipic_17_horizontal.mat"));
-hrir_r = hrtf.irR';
-hrir_l = hrtf.irL';
-[p,q] = rat(fs/fs_cipic);
-hrir_r = resample(hrir_r,p,q);
-hrir_l = resample(hrir_l,p,q);
-HRIRS = cat(3,hrir_r, hrir_l); % dim: taps x azimuths x 2 (R/L)
+HRIRS = load_hrirs(fs, fs_cipic, "hrir_cipic_17_horizontal.mat", repoRoot);
 
 cf_alpha = 0.99;
 n_directions = size(HRIRS,2);
+
+%% Codegen settings
+mdl = 'tdsp_model_wrapper';
+load_system(mdl);
+set_param(mdl, 'SystemTargetFile', 'ert.tlc', ...
+    'GenCodeOnly', 'on', ...
+    'GenerateReport', 'on');
+set_param(mdl, 'ProdHWDeviceType', 'Custom Processor->Custom Processor', ...
+    'ProdBitPerChar', 8, 'ProdBitPerShort', 16, 'ProdBitPerInt', 32, ...
+    'ProdBitPerLong', 32, 'ProdLongLongMode', 'on', 'ProdBitPerLongLong', 64, ...
+    'ProdBitPerPointer', 32, 'ProdBitPerSizeT', 32, 'ProdBitPerPtrDiffT', 32, ...
+    'ProdWordSize', 32, 'ProdEndianess', 'LittleEndian', ...
+    'ProdIntDivRoundTo', 'Zero', 'ProdShiftRightIntArith', 'on');
+save_system(mdl);
+%% Build
+slbuild(mdl);

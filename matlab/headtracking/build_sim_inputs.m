@@ -5,7 +5,7 @@ Simulink.importExternalCTypes(fullfile(repoRoot, 'tdsp_data_container', 'tdsp_da
 % audio file
 [audio_in, f_audio] = audioread(audiofile);
 % stereo to mono
-if ismatrix(audio_in)
+if size(audio_in,2) > 1
     audio_in = mean(audio_in,2);
 end
 
@@ -16,24 +16,8 @@ if (f_audio ~= fs)
 end
 
 %hrirs
-hrtf = load(fullfile(repoRoot,"matlab", "HRIRS", hrirfile));
-hrir_r = hrtf.irR';
-hrir_l = hrtf.irL';
-if (fs_hrir ~= fs)
-    [p,q] = rat(fs/fs_hrir);
-    hrir_r = resample(hrir_r,p,q);
-    hrir_l = resample(hrir_l,p,q);
-end
-HRIRS = cat(3,hrir_r, hrir_l);
-
-%normalize
-H     = fft(HRIRS, 1024, 1);
-g_max = max(abs(H(:)));
-HRIRS = HRIRS / g_max;
-fprintf('HRIR-Normierung: %.2f dB\n', -20*log10(g_max));
-
+HRIRS = load_hrirs(fs, fs_hrir, hrirfile, repoRoot);
 n_directions = size(HRIRS,2);
-
 % imu data
 gyro_tab = readtable(fullfile(repoRoot, "matlab", "IMU measurements", gyro_csv));
 accel_tab = readtable(fullfile(repoRoot, "matlab", "IMU measurements", accel_csv));

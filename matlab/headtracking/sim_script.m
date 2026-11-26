@@ -39,8 +39,7 @@ out = sim(simIn);
 for i = 1:numel(out)
     if ~isempty(out(i).ErrorMessage), error(out(i).ErrorMessage); end
 end
-%%
-%save("sim_results_float.mat");
+
 
 %% Results
 % Audio (yout): L = Lauf 1, R = Lauf 2
@@ -49,7 +48,7 @@ yR = double(out(2).yout{1}.Values.Data) / 32768;
 
 
 logs  = out(1).logsout;
-get_ts = @(name) logs.getElement(name).Values;
+get_ts = @(name) double_ts(logs.getElement(name).Values);
 
 ts_q     = get_ts('q');
 ts_th    = get_ts('theta_z');
@@ -90,3 +89,7 @@ while isplaying(player) && isvalid(fig)
     drawnow limitrate;
 end
 stop(player);
+%%
+function ts = double_ts(ts)
+    ts = timeseries(double(ts.Data), ts.Time);
+end
