@@ -15,7 +15,8 @@ Simulink.fileGenControl('set', ...
 
 fs = 48000; %tdsp isr hz 
 fs_cipic = 44100; %hrir sample rate from cipic database hz
-
+fs_imu = 50; % imu runs at 50 hz
+fs_ht = 2*fs_imu; % sample time of headtracking task in model
 HRIRS = load_hrirs(fs, fs_cipic, "hrir_cipic_17_horizontal.mat", repoRoot);
 
 cf_alpha = 0.99;

@@ -10,6 +10,7 @@ cf_alpha = 0.99;
 fs = 48000; % isr on tdsp
 fs_imu = 50; % set in oe2 app before recording
 fs_hrir = 44100; %cipic
+fs_ht = 2*fs_imu; % sample time of headtracking task in model
 audiofile = "C:\Program Files\MATLAB\R2025a\toolbox\dsp\dsp\samples\RockGuitar.wav";
 gyro_csv_rot =  "full rotation\OpenEarable-0427-R-GYROSCOPE(1).csv";
 accel_csv_rot = "full rotation\OpenEarable-0427-R-ACCELEROMETER(1).csv";

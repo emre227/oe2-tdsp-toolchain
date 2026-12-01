@@ -3,29 +3,28 @@
  * course requirements at degree granting institutions only.  Not for
  * government, commercial, or other organizational use.
  *
- * File: rtmodel.h
+ * File: tdsp_model_wrapper_types.h
  *
  * Code generated for Simulink model 'tdsp_model_wrapper'.
  *
- * Model version                  : 1.25
+ * Model version                  : 1.157
  * Simulink Coder version         : 25.1 (R2025a) 21-Nov-2024
- * C/C++ source code generated on : Wed Oct 28 14:34:59 2026
+ * C/C++ source code generated on : Thu Nov 26 16:23:51 2026
  *
  * Target selection: ert.tlc
- * Embedded hardware selection: Custom Processor->Custom
+ * Embedded hardware selection: Custom Processor->Custom Processor
  * Code generation objectives: Unspecified
  * Validation result: Not run
  */
 
-#ifndef rtmodel_h_
-#define rtmodel_h_
-#include "tdsp_model_wrapper.h"
+#ifndef tdsp_model_wrapper_types_h_
+#define tdsp_model_wrapper_types_h_
+#include "tdsp_data_container.h"
 
-/* Macros generated for backwards compatibility  */
-#ifndef rtmGetStopRequested
-#define rtmGetStopRequested(rtm)       ((void*) 0)
-#endif
-#endif                                 /* rtmodel_h_ */
+/* Forward declaration for rtModel */
+typedef struct tag_RTM_tdsp_model_wrapper_T RT_MODEL_tdsp_model_wrapper_T;
+
+#endif                                 /* tdsp_model_wrapper_types_h_ */
 
 /*
  * File trailer for generated code.

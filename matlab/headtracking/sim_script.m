@@ -5,17 +5,20 @@ clc;
 repoRoot = fileparts(fileparts(fileparts(which('sim_script.m'))));
 
 %% Model params, sim inputs
+
 cf_alpha = 0.99; 
 
 fs = 48000; % isr on tdsp
 fs_imu = 50; % set in oe2 app before recording
 fs_hrir = 44100; %cipic
+fs_ht = 2*fs_imu; % sample time of headtracking task in model
 audiofile = "C:\Program Files\MATLAB\R2025a\toolbox\dsp\dsp\samples\RockGuitar.wav";
 gyro_csv =  "full rotation\OpenEarable-0427-R-GYROSCOPE(1).csv";
 accel_csv = "full rotation\OpenEarable-0427-R-ACCELEROMETER(1).csv";
 hrirfile = "hrir_cipic_17_horizontal.mat";
 
 [SimDataSet_L, SimDataSet_R, HRIRS, n_directions, stopTime, t] = build_sim_inputs(fs,fs_imu,fs_hrir,audiofile,gyro_csv,accel_csv, hrirfile,repoRoot);
+
 
 %% Sim
 mdl      = 'tdsp_model_wrapper';

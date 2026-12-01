@@ -7,12 +7,12 @@
  *
  * Code generated for Simulink model 'tdsp_model_wrapper'.
  *
- * Model version                  : 1.25
+ * Model version                  : 1.165
  * Simulink Coder version         : 25.1 (R2025a) 21-Nov-2024
- * C/C++ source code generated on : Wed Oct 28 14:34:59 2026
+ * C/C++ source code generated on : Tue Dec  1 12:34:39 2026
  *
  * Target selection: ert.tlc
- * Embedded hardware selection: Custom Processor->Custom
+ * Embedded hardware selection: Custom Processor->Custom Processor
  * Code generation objectives: Unspecified
  * Validation result: Not run
  */

@@ -5,11 +5,16 @@
  *
  * File: rtwtypes.h
  *
- * Code generated for Simulink model 'hrtf_v5_fest_olhead_ed1_38_R_L_2025a'.
+ * Code generated for Simulink model 'tdsp_model_wrapper'.
  *
- * Model version                  : 1.19
+ * Model version                  : 1.165
  * Simulink Coder version         : 25.1 (R2025a) 21-Nov-2024
- * C/C++ source code generated on : Mon Oct 26 16:02:01 2026
+ * C/C++ source code generated on : Tue Dec  1 12:34:39 2026
+ *
+ * Target selection: ert.tlc
+ * Embedded hardware selection: Custom Processor->Custom Processor
+ * Code generation objectives: Unspecified
+ * Validation result: Not run
  */
 
 #ifndef RTWTYPES_H
@@ -28,7 +33,7 @@
 
 /*=======================================================================*
  * Target hardware information
- *   Device type: Custom Processor->Custom
+ *   Device type: Custom Processor->Custom Processor
  *   Number of bits:     char:   8    short:   16    int:  32
  *                       long:  32    long long:  64
  *                       native word size:  32
