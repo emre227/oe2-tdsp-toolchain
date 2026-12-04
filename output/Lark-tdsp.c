@@ -1,5 +1,6 @@
-/* TDSP program image, generated from tdsp.bin. Do not edit. */
 #include <stdint.h>
+
+const uint32_t tdsp_data_container_addr = 0x5FFF0484;
 
 /* target address 0x5FFF0000, 42750 words */
 const uint32_t tdsp_image[42750] = {

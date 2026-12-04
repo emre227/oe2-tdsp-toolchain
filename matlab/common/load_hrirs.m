@@ -1,5 +1,5 @@
 function HRIRS = load_hrirs(fs, fs_hrir, hrirfile, repoRoot)
-    hrtf = load(fullfile(repoRoot,"matlab","HRIRS",hrirfile));
+    hrtf = load(fullfile(repoRoot,"matlab","data","HRIRS",hrirfile));
     hrir_r = hrtf.irR';
     hrir_l = hrtf.irL';
     if fs_hrir ~= fs

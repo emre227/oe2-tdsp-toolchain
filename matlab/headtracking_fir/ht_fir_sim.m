@@ -1,9 +1,11 @@
+%% Simulation script for HRIR filtering(fir) + headtracking model
 %% Clear
 clear;
 clc;
 %% Paths
-repoRoot = fileparts(fileparts(fileparts(which('sim_script.m'))));
-
+filepath = which('ht_fir_sim.m');
+repoRoot = fileparts(fileparts(fileparts(filepath)));
+addpath(fullfile(repoRoot, 'matlab', 'common'));
 %% Model params, sim inputs
 
 cf_alpha = 0.99; 
@@ -16,8 +18,11 @@ audiofile = "C:\Program Files\MATLAB\R2025a\toolbox\dsp\dsp\samples\RockGuitar.w
 gyro_csv =  "full rotation\OpenEarable-0427-R-GYROSCOPE(1).csv";
 accel_csv = "full rotation\OpenEarable-0427-R-ACCELEROMETER(1).csv";
 hrirfile = "hrir_cipic_17_horizontal.mat";
+%hrirs
+HRIRS = load_hrirs(fs, fs_hrir, hrirfile, repoRoot);
+n_directions = size(HRIRS,2);
 
-[SimDataSet_L, SimDataSet_R, HRIRS, n_directions, stopTime, t] = build_sim_inputs(fs,fs_imu,fs_hrir,audiofile,gyro_csv,accel_csv, hrirfile,repoRoot);
+[SimDataSet_L, SimDataSet_R, stopTime, t] = build_sim_inputs(fs,fs_imu,audiofile,gyro_csv,accel_csv,repoRoot);
 
 
 %% Sim

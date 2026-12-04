@@ -5,16 +5,11 @@
  *
  * File: rtwtypes.h
  *
- * Code generated for Simulink model 'tdsp_model_wrapper'.
+ * Code generated for Simulink model 'hrtf_filter'.
  *
- * Model version                  : 1.165
+ * Model version                  : 1.35
  * Simulink Coder version         : 25.1 (R2025a) 21-Nov-2024
- * C/C++ source code generated on : Tue Dec  1 12:34:39 2026
- *
- * Target selection: ert.tlc
- * Embedded hardware selection: Custom Processor->Custom Processor
- * Code generation objectives: Unspecified
- * Validation result: Not run
+ * C/C++ source code generated on : Fri Dec  4 13:26:48 2026
  */
 
 #ifndef RTWTYPES_H

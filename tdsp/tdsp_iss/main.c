@@ -2,11 +2,11 @@
 #include <stdint.h>
 #include <xtensa/hal.h>
 #include "tdsp_model_wrapper.h"
-#include "imu_test_data.h"          /* IMU_N, imu_gx[] ... imu_t[] aus MATLAB */
+#include "imu_test_data.h"
 volatile uint32_t res_avg, res_max_audio, res_max_imu, res_k_imu;
-volatile uint32_t imu_cyc[IMU_N];          /* jeder IMU-Tick einzeln */
+volatile uint32_t imu_cyc[IMU_N];
 
-#define SPI 960                     /* Samples pro IMU-Update (48 kHz / 50 Hz) */
+#define SPI 960
 
 int main(void)
 {

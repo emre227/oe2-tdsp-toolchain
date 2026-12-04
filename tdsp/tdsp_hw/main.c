@@ -4,17 +4,11 @@
 #include "tdsp_model_wrapper.h"
 #include "tdsp_data_container.h"
 #include <xtensa/hal.h> //tmp
-#include <xtensa/config/core.h>
-static uint8_t cp1_save[XCHAL_CP1_SA_SIZE] __attribute__((aligned(XCHAL_CP1_SA_ALIGN)));
 
 #define DS_IRQ_ID 4
 #define DS_INPUT_EQ 12
 #define DBG_WIN 40000
 
-#define TC_MAX 480 // fs/fs_ht = 48000hz/100hz
-volatile uint16_t task_counter = 0;
-
-static volatile uint32_t imu_pending = 0;
 volatile tdsp_data_container tdsp_data_container_instance;
 
 void ds_handler(void *arg);
@@ -34,14 +28,7 @@ int main(void)
 		// isr setup done
 		tdsp_data_container_instance.isr_ready = 1;
 
-	  	for (;;) {
-	  	  if (imu_pending) {
-
-	  	    tdsp_model_wrapper_step1();
-
-	  	  imu_pending = 0;
-	  	  }
-	  	}
+	  	for (;;) { }
 		return 0;
 	}
 
@@ -53,20 +40,6 @@ void ds_handler(void *arg)
 	LKUPMEMST(0x80, ((uint32_t)tdsp_model_wrapper_Y.audio_out) << 8 );
 	// read audio sample
 	tdsp_model_wrapper_U.audio_in = (int16_t)(LKUPMEMLD(DS_INPUT_EQ) >> 8);
-
-	if(task_counter == 0){
-		// check if imu_pending is still true = calc didnt finish before next ISR
-		if(imu_pending){
-			tdsp_dbg.overrun_count++;
-		}
-
-		imu_pending = 1;
-	}
-
-	task_counter++;
-	if(task_counter == TC_MAX){
-		task_counter = 0;
-	}
 
 	uint32_t t_isr = xthal_get_ccount(); //tmp
 	tdsp_data_container_instance.isr_count++;
@@ -80,10 +53,7 @@ void ds_handler(void *arg)
 
 	/// step filter
 	uint32_t t0 = xthal_get_ccount(); //tmp
-	xthal_save_cp1(cp1_save);        // save hifi registers of imu calc
-	tdsp_model_wrapper_step0();
-	xthal_restore_cp1(cp1_save);     // write back
-	tdsp_dbg.idx = tdsp_model_wrapper_B.RateTransition4;   //tmp
+	tdsp_model_wrapper_step();
 	uint32_t dt = xthal_get_ccount() - t0; //tmp
 	dbg_sum += dt; dbg_cnt++; if (dt > dbg_max) dbg_max = dt; //tmp
 
